@@ -1,0 +1,364 @@
+text,intent
+Book me a bus ticket to Lahore,book_ticket
+Find me a train from Islamabad to Karachi this weekend,book_ticket
+Get me the cheapest flight from Lahore to Dubai next Friday,book_ticket
+Book a return bus ticket from Rawalpindi to Faisalabad,book_ticket
+Find a morning train to Multan and book the best available seat,book_ticket
+I need a flight from Islamabad to London for next month,book_ticket
+Book two bus tickets from Lahore to Islamabad for Saturday,book_ticket
+Find the earliest train available from Karachi to Hyderabad tomorrow,book_ticket
+Get me a one-way flight to Karachi for Monday evening,book_ticket
+Book a window seat on a bus going from Peshawar to Islamabad,book_ticket
+I need a return flight from Islamabad to Istanbul,book_ticket
+Find me a comfortable train from Lahore to Rawalpindi and book a ticket,book_ticket
+Book three seats on the next available bus to Murree,book_ticket
+Look for the cheapest flight from Karachi to Islamabad and book it,book_ticket
+Can you get me a train ticket to Lahore for Friday night,book_ticket
+I need to reserve a seat on the next bus to Karachi,book_ticket
+Can you book a flight to Islamabad for tomorrow,book_ticket
+Get me a ticket for the 5pm train,book_ticket
+gimme a list of all flights from Isl to Karachi for tomorrow,book_ticket
+What's the weather in Peshawar,check_weather
+What's the weather like in Islamabad today?,check_weather
+Is it going to rain in Lahore this evening?,check_weather
+Tell me the current temperature in Karachi,check_weather
+How's the weather looking in Peshawar right now?,check_weather
+Will I need an umbrella in Rawalpindi today?,check_weather
+Check the forecast for Murree tomorrow,check_weather
+Is it hot outside in Multan?,check_weather
+What will the weather be like in Faisalabad this weekend?,check_weather
+Can you see if there's rain expected in Quetta tomorrow?,check_weather
+Give me today's weather for Dubai,check_weather
+What's the forecast looking like for London this afternoon?,check_weather
+Is it going to be cold in Islamabad tonight?,check_weather
+Check if Karachi is expecting any thunderstorms today,check_weather
+How warm will it be in Lahore tomorrow morning?,check_weather
+Do I need a jacket if I'm going out in Abbottabad today?,check_weather
+Is it going to rain today,check_weather
+Tell me the temperature outside,check_weather
+yo can u check the weather in lahore rn,check_weather
+Draft an email to my professor about the deadline,send_email
+Write a message to my manager asking for leave,send_email
+Send an email reminding the team about the meeting,send_email
+Ask John if he can send me the project files,send_email
+Tell my manager that I’ll be working from home tomorrow,send_email
+Let Sarah know I won’t be able to attend the event,send_email
+Write an email to the client asking for an update on the payment,send_email
+Tell the team that the deadline has been moved to Friday,send_email
+Ask Ahmed if he is free for a quick call sometime today,send_email
+Send a thank you email to my interviewer for their time,send_email
+Let my professor know that I submitted the assignment late because of a personal issue,send_email
+Email the HR department and ask about the status of my application,send_email
+Tell the customer that their order has been shipped,send_email
+Send Mike the document we talked about yesterday,send_email
+Can you email my boss and tell him I’ll be a little late today,send_email
+Write to the client saying we need a couple more days to finish the work,send_email
+Tell everyone that the office will be closed tomorrow,send_email
+Ask my colleague to review the code whenever they get a chance,send_email
+Summarize all of my mail i received from my spervisor and write a response,send_email
+write an email to microsoft for a complaint regarding key access,send_email
+Write an email showing how eager i am to start the new job post,send_email
+Create a new Flutter project,control_pc
+Open VS Code,control_pc
+yo can you connect to a different wi-fi network on ma pc,control_pc
+Open claude code and start a new chat,control_pc
+Open my emails and summarize them for me and write them in a work file,control_pc
+open the rockstar games launcher,control_pc
+open the front camera,control_pc
+shut down my pc,control_pc
+Open cmd and check for installed programming languages,control_pc
+Open pycharm and create a new project,control_pc
+open vsCode and open the my_web project folder,control_pc
+Open Chrome and search for the latest Python documentation,control_pc
+Create a new folder on my desktop called Projects,control_pc
+Open the terminal and check how much storage space I have left,control_pc
+Launch VS Code and open my machine learning project,control_pc
+Check if Python and Node.js are installed on this computer,control_pc
+Open the Downloads folder and show me the files inside it,control_pc
+Start the PostgreSQL service on my computer,control_pc
+Take a screenshot of my current screen,control_pc
+Open Notepad and create a new text file,control_pc
+Find the largest files in my Downloads folder,control_pc
+Open Task Manager and check which applications are using the most memory,control_pc
+Run my Python script called main.py from the project folder,control_pc
+Connect to the Wi-Fi network named Office-WiFi,control_pc
+Empty the recycle bin on my computer,control_pc
+Open the browser and go to GitHub,control_pc
+Run the build command for my app,control_pc
+What's the capital of France,general_query
+Who wrote Romeo and Juliet,general_query
+Explain how photosynthesis works,general_query
+how big is a black hole,general_query
+What is the price of the new samsung phone in Pakistan,general_query
+im bored what should i do,general_query
+yo fam can you hook me up with the latest ai news,general_query
+What are the latest developments in artificial intelligence,general_query
+Find out who won the most recent FIFA World Cup,general_query
+How does a blockchain actually work,general_query
+Search the internet for the best Python frameworks for web development,general_query
+What is the weather usually like in Dubai during December,general_query
+Look up the current price of Bitcoin,general_query
+Why is the sky blue and what causes the color,general_query
+Find some good resources for learning machine learning,general_query
+What happened in the latest Apple product announcement,general_query
+Search for the requirements to apply for a Pakistani passport,general_query
+Who is the current CEO of Microsoft,general_query
+Explain the difference between Docker and Kubernetes,general_query
+Find out what caused the most recent earthquake in Japan,general_query
+What are some popular open source AI models I can use for my projects,general_query
+Book me a bus from Lahore to Islamabad tomorrow,book_ticket
+I need a train ticket from Karachi to Lahore,book_ticket
+Can you get me a flight from Islamabad to Karachi for Friday,book_ticket
+Reserve two seats on the bus to Multan,book_ticket
+Find the cheapest train going to Rawalpindi tomorrow,book_ticket
+I wanna book a flight from Lahore to Dubai next week,book_ticket
+Get me a return ticket from Islamabad to Peshawar,book_ticket
+Book the earliest bus available to Faisalabad,book_ticket
+Can you reserve a seat for me on the 8pm train?,book_ticket
+I need three tickets for the Lahore to Karachi bus,book_ticket
+Find me a morning flight to Islamabad,book_ticket
+Book a window seat on the train to Multan,book_ticket
+Can u get me a ticket to Peshawar for tomorrow?,book_ticket
+I want to reserve a flight from Karachi to Lahore,book_ticket
+Find a bus leaving for Murree this Saturday,book_ticket
+Get me the cheapest ticket to Islamabad,book_ticket
+Book two return flights from Lahore to Karachi,book_ticket
+I need a train reservation for next Monday,book_ticket
+Can you find me a comfortable bus to Lahore?,book_ticket
+Book me the next available flight to Karachi,book_ticket
+I wanna go to Islamabad by train tomorrow,book_ticket
+Reserve four seats on the bus from Rawalpindi to Lahore,book_ticket
+Find flights from Karachi to Dubai for next month,book_ticket
+Can you book a return bus ticket for me?,book_ticket
+Get me a ticket on the earliest train to Hyderabad,book_ticket
+I need a flight ticket for tonight,book_ticket
+Book a bus seat near the front if possible,book_ticket
+Find me a train from Lahore to Multan around noon,book_ticket
+Can you get two plane tickets to Istanbul?,book_ticket
+Reserve my seat on the next bus to Peshawar,book_ticket
+I need to travel to Karachi this weekend book something for me,book_ticket
+Find the cheapest flight available from Islamabad,book_ticket
+Book me a train ticket for Friday evening,book_ticket
+Can u find a bus from Faisalabad to Lahore tomorrow morning,book_ticket
+Get me a one way ticket to Quetta,book_ticket
+I want a return flight from Islamabad to London,book_ticket
+Book a seat for me on the 5 PM train,book_ticket
+Find all available flights from Lahore to Karachi tomorrow,book_ticket
+I need two tickets for the next bus to Islamabad,book_ticket
+Can you reserve a window seat on my flight?,book_ticket
+Book me something to get to Multan tomorrow,book_ticket
+Find a late night train to Lahore,book_ticket
+I wanna book the cheapest bus ticket to Rawalpindi,book_ticket
+Get me a flight to Dubai for Monday morning,book_ticket
+Reserve a return train ticket from Karachi to Hyderabad,book_ticket
+Can you book three seats on the next available bus?,book_ticket
+I need to catch a flight to Peshawar this evening,book_ticket
+Find a train leaving after 6pm for Lahore,book_ticket
+Book me a ticket to Murree for Saturday morning,book_ticket
+Get me the fastest route by train to Islamabad,book_ticket
+What's the weather like in Lahore today?,check_weather
+Is it raining in Islamabad right now?,check_weather
+Tell me today's temperature in Karachi,check_weather
+How is the weather looking in Peshawar?,check_weather
+Will it rain tomorrow in Rawalpindi?,check_weather
+Check the forecast for Multan this weekend,check_weather
+Is Lahore gonna be hot today?,check_weather
+Can you check the weather in Quetta?,check_weather
+What's the temperature outside right now?,check_weather
+Will I need an umbrella today?,check_weather
+How cold is it in Murree right now?,check_weather
+Give me the weather forecast for Islamabad tomorrow,check_weather
+yo whats the weather in Karachi rn,check_weather
+Is there any rain expected in Faisalabad?,check_weather
+How's the weather gonna be tonight?,check_weather
+Check if Peshawar has thunderstorms today,check_weather
+Tell me if its gonna rain in Lahore tomorrow,check_weather
+What's the forecast looking like for Dubai?,check_weather
+Is it hot outside in Multan today?,check_weather
+How warm will it be in Islamabad this afternoon?,check_weather
+Can you see the weather for Rawalpindi?,check_weather
+Do I need a jacket in Murree today?,check_weather
+What's the current weather condition in Karachi?,check_weather
+Check tomorrow's weather in Lahore,check_weather
+Will there be rain in Islamabad this evening?,check_weather
+How windy is it in Peshawar right now?,check_weather
+What is the temperature in Quetta today?,check_weather
+Is it cloudy in Faisalabad?,check_weather
+Tell me the forecast for tomorrow morning,check_weather
+Weather check for Lahore please,check_weather
+bro is it raining outside?,check_weather
+Can u check weather in Islamabad rn,check_weather
+What's the weather gonna be like this weekend in Karachi?,check_weather
+Will it be cold tonight in Rawalpindi?,check_weather
+Check whether Lahore is expecting rain today,check_weather
+How's the weather in London right now?,check_weather
+Give me the temperature in Dubai,check_weather
+Is there gonna be a storm in Karachi?,check_weather
+What's today's forecast for Peshawar?,check_weather
+Tell me if I should take an umbrella to work,check_weather
+How hot will it get in Multan today?,check_weather
+Check the weather before I leave for Lahore,check_weather
+Is the weather good for travelling to Murree tomorrow?,check_weather
+What are the conditions outside right now?,check_weather
+Can you look up the forecast for Faisalabad?,check_weather
+Weather tomorrow in Islamabad?,check_weather
+yo can u tell me if its cold in Lahore,check_weather
+What's the rain forecast for Karachi this week?,check_weather
+Check the weather in Abbottabad for me,check_weather
+Write an email to my boss asking for a day off,send_email
+Send Sarah a message about tomorrow's meeting,send_email
+Email my professor and ask for an extension,send_email
+Tell the client that the project is almost finished,send_email
+Can you write to HR asking about my application status?,send_email
+Send John the files from yesterday,send_email
+Write an email apologizing for missing the meeting,send_email
+Tell my manager I'll be late today,send_email
+Email the team about the new deadline,send_email
+Ask Ahmed if he can review my code,send_email
+Send a thank you email to my interviewer,send_email
+Write to the customer explaining the delay,send_email
+Can you email my professor about the assignment?,send_email
+Tell my colleague I won't be coming to the office tomorrow,send_email
+Send an email asking for the latest project update,send_email
+Write to my boss and tell him I'm working from home,send_email
+Email the HR department about the interview schedule,send_email
+Ask the client when they will make the payment,send_email
+Send everyone a reminder about the meeting,send_email
+Write an email to my friend inviting him to dinner,send_email
+Tell Mike that I'll send the documents later,send_email
+Can you email my manager for leave next week?,send_email
+Write a complaint email to the company about my order,send_email
+Send an email to the team saying the meeting is cancelled,send_email
+Ask Sarah if she is available for a call tomorrow,send_email
+Email my professor saying I submitted the work,send_email
+Tell my boss that the server is down,send_email
+Write a mail asking for a salary update,send_email
+Send John a reminder to send me the report,send_email
+Email the customer that their order has shipped,send_email
+Can you write to Microsoft about my account issue?,send_email
+Tell the team I'll be unavailable this afternoon,send_email
+Send an email congratulating Ahmed on his promotion,send_email
+Write to HR asking what documents I need,send_email
+Ask my manager if I can leave early today,send_email
+Email the client saying we need more time,send_email
+Tell everyone the office will be closed tomorrow,send_email
+Write an email to my landlord about the repair,send_email
+Send a quick mail asking for meeting confirmation,send_email
+Fire off a quick email to the vendor about the invoice,send_email
+Can you fire off a message to my professor about the deadline,send_email
+Fire off a note to HR about my leave request,send_email
+Shoot off an email to the client about the delay,send_email
+Send off a quick message to my manager about today,send_email
+Can u email my teacher and tell her I'm sick?,send_email
+yo send John an email asking for those files,send_email
+Write my boss a mail saying I'll join late,send_email
+Ask the company if they have received my application,send_email
+Send a thank you note to the recruiter,send_email
+Email my teammate and ask him to check the code,send_email
+Tell the client we're ready for the next phase,send_email
+Write a mail to customer support about a refund,send_email
+Can you send everyone the updated schedule?,send_email
+Open Chrome on my computer,control_pc
+Launch VS Code for me,control_pc
+Create a folder called NewProject on my desktop,control_pc
+Open the Downloads folder,control_pc
+Run my Python program called main.py,control_pc
+Check how much RAM my computer is using,control_pc
+Take a screenshot of the current screen,control_pc
+Open Task Manager and show me running processes,control_pc
+Start PostgreSQL on my machine,control_pc
+Connect my laptop to the Office WiFi,control_pc
+Shut down the computer,control_pc
+Restart my PC,control_pc
+Open PyCharm and create a new project,control_pc
+Launch the terminal and check Python version,control_pc
+Open my web development project in VS Code,control_pc
+Delete the old project folder from my desktop,control_pc
+Check how much free storage I have,control_pc
+Open Chrome and search for Python tutorials,control_pc
+Create a new text file on the desktop,control_pc
+Open Notepad and write a test message,control_pc
+Fire up my code editor and open the project,control_pc
+Fire up the terminal and check disk space,control_pc
+Fire up Chrome and open my email,control_pc
+Boot up Photoshop for me,control_pc
+Fire up Docker and start the containers,control_pc
+Turn on Bluetooth on my laptop,control_pc
+Open the settings application,control_pc
+Show me the files in my Downloads folder,control_pc
+Start the Docker service,control_pc
+Check whether Node.js is installed,control_pc
+Open GitHub in my browser,control_pc
+Run the build command for my project,control_pc
+Close the Chrome browser,control_pc
+Open the calculator app,control_pc
+Find the largest files on my computer,control_pc
+Move the report from Downloads to Documents,control_pc
+Rename this folder to ProjectBackup,control_pc
+Open Spotify and play some music,control_pc
+Launch the Rockstar Games launcher,control_pc
+Open the camera app,control_pc
+Turn the volume down,control_pc
+Mute my computer,control_pc
+Increase the screen brightness,control_pc
+Connect to the WiFi named HomeNetwork,control_pc
+Open CMD and check installed programs,control_pc
+Start my Flutter project in VS Code,control_pc
+Run the Python script inside my project folder,control_pc
+Open my browser and go to GitHub,control_pc
+Check which applications are using the most CPU,control_pc
+Empty the recycle bin,control_pc
+Create a new folder inside Documents,control_pc
+Open the project I was working on yesterday,control_pc
+Close all currently open applications,control_pc
+Lock my computer,control_pc
+What's the capital city of France?,general_query
+Who invented the telephone?,general_query
+Explain how machine learning works,general_query
+What exactly is blockchain?,general_query
+Why does the moon have phases?,general_query
+Who is the current president of the United States?,general_query
+What are the benefits of using Docker?,general_query
+Explain the difference between AI and machine learning,general_query
+How does the internet work?,general_query
+What causes earthquakes?,general_query
+Who wrote Harry Potter?,general_query
+What is the largest ocean in the world?,general_query
+How do airplanes fly?,general_query
+Tell me about the history of Pakistan,general_query
+What is the fastest animal on Earth?,general_query
+Why is the sky blue?,general_query
+How does a CPU work?,general_query
+What are neural networks used for?,general_query
+Find some good resources for learning Python,general_query
+What is Kubernetes used for?,general_query
+How does photosynthesis happen?,general_query
+Who discovered gravity?,general_query
+What's the difference between RAM and storage?,general_query
+Explain quantum computing like I'm a beginner,general_query
+What are the latest AI developments?,general_query
+Search the web for the latest Python version,general_query
+What's happening in technology news today?,general_query
+Find the current price of gold in Pakistan,general_query
+Who won the latest World Cup?,general_query
+What are some good machine learning projects for beginners?,general_query
+Look up the latest news about Microsoft,general_query
+How can I learn Kubernetes?,general_query
+What is the best programming language for beginners?,general_query
+Why do we have seasons?,general_query
+How does a database work?,general_query
+Tell me about the latest developments in robotics,general_query
+Find the requirements for getting a Pakistani passport,general_query
+What is the current Bitcoin price?,general_query
+Explain what an API is,general_query
+Search for the best Python libraries for data science,general_query
+Who is the CEO of Google right now?,general_query
+What happened in the latest Apple event?,general_query
+How does a solar panel generate electricity?,general_query
+Find me some tutorials for learning FastAPI,general_query
+What's the difference between Linux and Windows?,general_query
+Can you explain cloud computing in simple words?,general_query
+What are the latest trends in cybersecurity?,general_query
+Look up the current exchange rate between USD and PKR,general_query
+Why do black holes exist?,general_query
+yo whats the latest AI news?,general_query

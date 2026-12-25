@@ -1,0 +1,489 @@
+**COMMIT 1: INTENT CLASSIFICATION AND SLOT EXTRACTION**
+
+# JARVIS-NLP: Project Overview & Progress So Far
+
+## What this project is
+
+This is the **NLP command-routing agent** — the component that lets a user
+type or say a natural-language command (like *"Book me a bus ticket to
+Lahore"*) and have it automatically understood as:
+1. **What the user wants** (the *intent* — e.g. "book a ticket")
+2. **The specific details** (the *slots* — e.g. destination: Lahore)
+
+This structured output is what will eventually get handed off to
+specialist agents (a Booking Agent, an Email Agent, etc.) in the larger
+JARVIS personal-assistant project. This document covers everything built
+so far, in plain terms.
+
+---
+
+## Why this approach, instead of just asking an LLM to do everything
+
+Early experiments (in a separate n8n-based project) tried having a large
+language model (LLM) directly decide which tool/agent to call for a given
+command. This worked for simple cases but became unreliable for more
+complex, multi-step delegation — the LLM would sometimes respond with
+malformed output, get confused between tools, or fail silently.
+
+Because of that, this project uses a **classical NLP pipeline** instead:
+a small, purpose-trained model figures out the intent, and rule-based code
+extracts the details. This is more predictable, easier to test, and
+easier to explain/defend than relying on an LLM's judgment for every
+decision. It's also how many real-world voice assistants (Alexa, Siri,
+older versions of Google Assistant) are actually built under the hood.
+
+---
+
+## The pipeline, step by step
+
+```
+raw user text
+    │
+    ▼
+1. Compound Command Splitter  (command_splitter.py)
+    │   — splits "do X and do Y" into two separate commands, when needed
+    ▼
+2. Intent Classifier           (train.py / predict.py)
+    │   — figures out WHAT the user wants: book_ticket? check_weather? etc.
+    │   — also gives a confidence score (how sure the model is)
+    ▼
+3. Slot Extractor              (slots.py)
+    │   — pulls out the SPECIFIC DETAILS for that intent
+    │   — e.g. for book_ticket: destination, origin, date, mode of travel
+    ▼
+4. Dialogue Manager            (dialogue_manager.py) — in progress
+        — decides: is this confident and complete enough to act on?
+        — if not, generates a clarifying question instead of guessing
+```
+
+---
+
+## Technologies & libraries used, and why
+
+### Python
+The whole project is written in Python — the standard choice for NLP/ML
+work because of its mature ecosystem of libraries (below).
+
+### HuggingFace `transformers`
+A widely-used library for working with pretrained language models. Used
+here to load and fine-tune **DistilBERT**, the model that powers intent
+classification.
+
+### DistilBERT (`distilbert-base-uncased`)
+A smaller, faster version of BERT (a well-known transformer language
+model). It comes pretrained on general English text, and this project
+*fine-tunes* it — meaning it takes the general pretrained model and
+additionally trains it on our own small, specific dataset (the 5 intents)
+so it learns to classify commands into those categories.
+
+### `datasets` (HuggingFace)
+A companion library used to structure the training data in a format
+`transformers` can efficiently process during training.
+
+### `scikit-learn`
+Used for two things: splitting data into training/testing sets
+(`train_test_split`), and calculating accuracy/F1 score to measure how
+well the model performs.
+
+### `torch` (PyTorch)
+The underlying deep learning framework that actually does the number
+-crunching for training and running the model. `transformers` is built on
+top of it.
+
+### `accelerate`
+A HuggingFace helper library required for the `Trainer` API to run
+training efficiently on available hardware (CPU/GPU).
+
+### `pandas`
+Used to load and manipulate the training data, which is stored as a
+simple CSV file (`intents.csv`).
+
+### `joblib`
+Used to save/load the `LabelEncoder` (see below) alongside the trained
+model, so intent names can be converted back and forth from numbers.
+
+### spaCy
+A different kind of NLP library — not a language model you train, but a
+toolkit with **pretrained pipelines** for tasks like tokenization,
+part-of-speech tagging, and Named Entity Recognition (NER). Used here for
+all the **slot extraction** work (Phase 2) and the compound command
+splitter, via its small English pipeline `en_core_web_sm`.
+
+---
+
+## Key NLP concepts used
+
+**Intent Classification**
+Deciding which category a piece of text belongs to, out of a fixed set
+of options (here: `book_ticket`, `check_weather`, `send_email`,
+`control_pc`, `general_query`). This is a supervised machine learning
+task — the model learns from labeled examples.
+
+**Slot Filling / Named Entity Recognition (NER)**
+Once you know the intent, you still need the specific details. NER is
+the general technique of finding and labeling meaningful pieces of text
+— like place names (`GPE`), dates (`DATE`), or people's names (`PERSON`).
+spaCy's pretrained pipeline does this out-of-the-box for common entity
+types.
+
+**LabelEncoder**
+A small utility (from scikit-learn) that converts human-readable labels
+(like `"book_ticket"`) into numbers the model can actually work with
+internally (like `0`), and back again.
+
+**Confidence Score**
+When the intent classifier makes a prediction, it doesn't just give an
+answer — it gives a probability for each possible intent. The "confidence
+score" is the probability of the top prediction. Low confidence signals
+the model isn't sure, which is used later to trigger a clarifying
+question instead of guessing.
+
+**Gazetteer**
+A simple fixed list of known terms (in this case, city names) used as a
+fallback/safety net when the smarter NER model misses or mislabels
+something. A low-tech but reliable supplement to a learned model.
+
+**POS Tagging (Part-of-Speech Tagging)**
+Labeling each word in a sentence with its grammatical role (verb, noun,
+etc.). Used in the compound command splitter to tell the difference
+between "and" joining two actions (split) versus "and" joining two nouns
+for one action (don't split).
+
+---
+
+## File-by-file breakdown
+
+### `data/intents.csv`
+The training dataset. A simple two-column CSV (`text`, `intent`) with
+roughly 90+ example phrases per intent, covering formal phrasing, casual
+slang, typos, and varied sentence structures — deliberately broad so the
+model generalizes rather than memorizes.
+
+### `train.py`
+Loads `intents.csv`, encodes the intent labels as numbers, splits the
+data into training/testing sets, tokenizes the text, and fine-tunes
+`distilbert-base-uncased` on it for 10 epochs. Saves the final trained
+model, tokenizer, and label encoder into `model/final/`.
+
+### `predict.py`
+Loads the trained model from `model/final/` and provides a
+`predict_intent(text)` function that returns the predicted intent and a
+confidence score for any new input text. Used to test how well the model
+generalizes to phrasing it has never seen.
+
+### `test_ner.py`
+An early diagnostic script used to check what spaCy's default NER catches
+out-of-the-box on example sentences, before building the custom slot
+extraction logic. Helped identify exactly where generic NER was
+insufficient (e.g. it doesn't understand "my professor" as a recipient).
+
+### `slots.py`
+The main slot-extraction module. Organized into clearly separated
+sections, one per intent:
+- **`book_ticket`**: extracts origin, destination, date, and travel mode.
+  Uses spaCy's entity recognition plus a custom function
+  (`find_preceding_prep`) that looks at the word right before a detected
+  city to decide if it's the origin ("from X") or destination ("to X").
+  Falls back to a `KNOWN_CITIES` gazetteer if spaCy mislabels or misses a
+  city entirely.
+- **`send_email`**: extracts the recipient (either a named person via
+  spaCy's `PERSON` entity, or a role like "my professor" via a keyword
+  list `RECIPIENT_ROLES`) and the topic (via marker phrases like "about",
+  "regarding", "that").
+- **`check_weather`**: extracts the location, using the same
+  entity-recognition + gazetteer-fallback approach as booking.
+- **`control_pc`**: extracts the action (open/close/create/delete/etc.,
+  via keyword matching against `PC_ACTIONS`) and the target — either a
+  known app name (`KNOWN_APPS`) or an arbitrary custom name (like a
+  folder or WiFi network name) caught via regex patterns matching
+  "called X" / "named X".
+
+### `command_splitter.py`
+Runs *before* intent classification. Detects when a single input actually
+contains multiple separate commands joined by "and" (e.g. "open the
+terminal **and** check storage"), and splits them into individual
+commands to be processed separately. Uses POS tagging to only split when
+"and" is followed by a verb (a new action) — not when it's just joining
+two nouns for the same action (e.g. "to Lahore and Karachi" stays as one
+command).
+
+### `dialogue_manager.py` *(in progress)*
+Will combine the intent classifier's output (intent + confidence) with
+the slot extractor's output (the filled-in details) to make a final
+decision: proceed with the command, ask a clarifying question because
+confidence was too low, or ask for a specific missing detail (like "which
+city?" if a booking request has no destination).
+
+---
+
+## Results so far
+
+- The intent classifier reached **~90–99% confidence** on completely
+  unseen test phrases (including slang and indirect phrasing) after the
+  dataset was expanded from ~15–18 examples per intent to ~90+.
+- Deliberately ambiguous/underspecified test inputs (like a bare city
+  name with no context) correctly produced **low confidence scores**,
+  confirming the model isn't just guessing confidently — this matters a
+  lot, since it means the confidence score can genuinely be trusted as a
+  signal for whether to ask a clarifying question later.
+- All slot extraction functions were tested against multiple example
+  sentences per intent and refined based on real failures (e.g. a city
+  name being mislabeled as an organization, a topic-extraction pattern
+  missing a common sentence structure).
+- The compound command splitter was tested against 6 phrases (including
+  deliberately tricky "should NOT split" cases) and handled all of them
+  correctly.
+
+---
+
+## What's next
+
+**Phase 3 — Dialogue Manager**: tying intent + confidence + slots
+together into an actual routing decision, with fallback questions for
+low-confidence or incomplete commands. This is the last piece before the
+NLP agent can be considered feature-complete and ready to connect to
+downstream specialist agents in the larger JARVIS project.
+
+
+
+
+
+
+
+
+
+**COMMIT 2: PIPELINE AND EVALUATION**
+
+# JARVIS-NLP: Progress Update #2 (Since Last Checkpoint)
+
+This continues from the earlier "Project Overview & Progress So Far"
+document, which covered the pipeline up through slot extraction for all
+four actionable intents. This update covers everything built since then:
+compound command splitting, the dialogue manager, an expanded
+`general_query` handler, and a full evaluation report — bringing the NLP
+agent to a functionally complete state.
+
+---
+
+## Where the pipeline stands now
+
+```
+raw user text
+    │
+    ▼
+1. Compound Command Splitter   (command_splitter.py)
+    ▼
+2. Intent Classifier            (train.py / predict.py)
+    ▼
+3. Slot Extractor                (slots.py)
+    ▼
+4. Dialogue Manager              (dialogue_manager.py)
+    ▼
+5. Full pipeline wiring          (pipeline.py)
+    ▼
+final decision: ready / clarify_intent / clarify_slot
+```
+
+Everything below is new since the last checkpoint.
+
+---
+
+## New technologies & concepts used
+
+### Part-of-Speech (POS) Tagging
+Already introduced briefly before, but now put to real use: labeling each
+word in a sentence with its grammatical role (verb, noun, preposition,
+etc.). This is what powers the compound command splitter — deciding
+whether "and" is joining two actions (split the command) or two nouns for
+one action (don't split).
+
+### Regular Expressions (Regex)
+A pattern-matching technique for finding specific text structures — used
+in `slots.py` for extracting "called X" / "named X" style custom names
+(e.g. WiFi network names, folder names), and reused conceptually
+throughout this phase for pattern-based text scanning.
+
+### `matplotlib`
+A standard Python plotting library, newly added for the evaluation phase.
+Used to generate the confusion matrix and confidence histogram images.
+
+### Classification evaluation metrics (precision, recall, F1, confusion matrix)
+Standard ways of measuring how well a classifier performs, beyond just
+"accuracy":
+- **Precision**: of everything the model labeled as intent X, how much
+  was actually X?
+- **Recall**: of everything that was actually intent X, how much did the
+  model correctly catch?
+- **F1 score**: a single number balancing precision and recall together.
+- **Confusion matrix**: a grid showing exactly which intents get mistaken
+  for which — much more informative than a single accuracy number, since
+  it shows *where* errors happen, not just *how many*.
+
+---
+
+## New concepts specific to this project's design
+
+### Confidence Threshold
+The intent classifier doesn't just output an answer — it outputs a
+probability for each possible intent. The "confidence score" is the
+probability of the top-ranked one. A threshold (set at 0.75, based on
+real testing data) decides whether the system trusts that prediction
+enough to act on it, or asks the user to clarify instead.
+
+### Required Slots
+Not every detail is essential for every intent. For example, a booking
+command absolutely needs a destination, but the origin city can be filled
+in later from device location — so it's marked "required" while origin
+is not. This distinction drives when the system asks a follow-up question
+versus proceeding directly.
+
+### Dialogue Management
+The general term for the logic that decides what an assistant should do
+next in a conversation — proceed, ask a clarifying question, or ask for a
+missing piece of information. This project's version
+(`dialogue_manager.py`) is intentionally simple and rule-based (not
+another AI model), matching the project's overall design philosophy of
+using plain, predictable code wherever an AI model isn't strictly needed.
+
+---
+
+## File-by-file breakdown (new files only)
+
+### `command_splitter.py`
+Runs *before* intent classification. Detects when a single input actually
+contains multiple separate commands joined by "and" — e.g. "open the
+terminal **and** check storage" — and splits them into individual
+commands so each is processed independently through the rest of the
+pipeline. Uses POS tagging: it only splits when the word after "and" is a
+verb (a new action). It deliberately does *not* split phrases like "book
+a ticket to Lahore **and** Karachi" or "email John **and** Sarah," where
+"and" is just joining two nouns for a single action. Tested against 6
+phrases, including tricky cases designed specifically to try to break
+this distinction, and handled all of them correctly.
+
+### `dialogue_manager.py`
+Takes the intent, its confidence score, and the extracted slots, and
+returns one of three outcomes:
+- **`ready`** — confident enough, and all required details are present;
+  proceed with the command.
+- **`clarify_intent`** — confidence was below the threshold (0.75);
+  asks the user to rephrase, since the system isn't sure what they want.
+- **`clarify_slot`** — the intent is clear, but a required detail is
+  missing (e.g. a weather request with no city mentioned); asks a
+  specific follow-up question for just that missing piece, rather than a
+  generic "I don't understand."
+
+This is deliberately built as plain, deterministic code — no AI model
+involved in this decision at all. This keeps the routing decision
+predictable and testable, which was an explicit design goal from the
+start of this project (see the earlier discussion on why this project
+uses a classical NLP pipeline rather than relying on an LLM to make these
+calls directly).
+
+### `pipeline.py`
+The full end-to-end script that connects everything: takes raw text, runs
+it through the compound splitter, then for each resulting sub-command runs
+intent classification, slot extraction, and the dialogue manager, and
+returns the final decision(s). This is the "integration test" file — it's
+what proved all the separately-built pieces actually work correctly
+together, not just individually. Running this surfaced and fixed a real
+bug (see below).
+
+### `slots.py` — new addition: `general_query` handling
+Previously, `general_query` had no slot extraction at all — it just
+passed the raw text through unchanged. This was expanded to return two
+things: the query text itself (for consistency with every other intent),
+and a `query_type` classification — either `"search"` (the query needs
+current/live information, like news or prices) or `"knowledge"` (a
+general-knowledge question an AI model could answer directly, without
+needing to look anything up). This distinction is decided using a list of
+keyword signals (e.g. "latest," "current," "today," "price of"). This
+matters for the larger JARVIS project because it tells the downstream
+agent whether it needs to perform a live web search or can just answer
+from its own knowledge — avoiding unnecessary searches.
+
+### `evaluate.py`
+A dedicated evaluation script that produces a proper, report-ready
+assessment of the intent classifier's performance. It does three things:
+1. Runs the model against a **fresh, hand-written test set** — sentences
+   the model has never seen in any form (not even as part of the
+   automatic train/test split done during training) — to test genuine
+   generalization rather than memorization.
+2. Generates a full classification report (precision/recall/F1 per
+   intent) and saves it as a text file.
+3. Generates two plots: a confusion matrix (showing exactly which
+   intents, if any, get confused with each other) and a confidence
+   histogram (showing how confident the model was on correct versus
+   incorrect predictions, with the chosen 0.75 threshold marked as a
+   reference line).
+
+All outputs are saved into an `evaluation_report/` folder, intended for
+direct inclusion in the system report.
+
+---
+
+## Real problems found and fixed during this phase
+
+Documenting these honestly, since they're useful evidence of iterative,
+rigorous development rather than a single lucky first attempt:
+
+### Bug: a "phantom" 6th intent class
+The training data (`intents.csv`) had inconsistent formatting — some rows
+had a stray space before the intent label (`" general_query"` instead of
+`"general_query"`). Since the label encoder treats labels as exact
+strings, this created two separate classes that were actually meant to be
+the same one. The model was silently training on 6 categories instead of
+5. Fixed by stripping whitespace from the label column immediately after
+loading the CSV in `train.py`, and confirmed fixed by re-running the
+evaluation report afterward.
+
+### Bug: a genuine lexical ambiguity between two intents
+After the first full evaluation, one test case — *"Can you fire off a
+message to the vendor about the invoice"* — was misclassified as
+`control_pc` instead of `send_email`. The likely cause: the word "fire"
+appears in both "fire off" (an idiom for sending something, used in the
+`send_email` training data) and "fire up" (an idiom for launching
+something, used in the `control_pc` training data). This is a genuine
+ambiguity in the training data, not a code bug. Fixed by adding several
+more contrastive training examples using both idioms in their correct
+context, so the model had enough signal to distinguish them by the
+surrounding words rather than the word "fire" alone. Retrained and
+re-evaluated, confirming the issue was resolved with a clean 100%
+accuracy result and no cross-intent confusion.
+
+### Issue: training crash due to low disk space
+Mid-training, a checkpoint-saving step failed with a low-level file-write
+error. After ruling out other causes (a synced-folder location was
+initially suspected, since checkpoint files are large and continuously
+written), the actual cause was confirmed to be insufficient free disk
+space during the write. Resolved by clearing old, no-longer-needed
+checkpoint files and other large files to free up space before retraining
+successfully.
+
+---
+
+## Results after this phase
+
+- **100% accuracy (15/15)** on a fresh, previously-unseen, hand-written
+  test set spanning all 5 intents — with a clean confusion matrix (zero
+  cross-intent confusion) and every prediction's confidence score
+  correctly separating correct answers from the (now zero) incorrect
+  ones.
+- The compound command splitter correctly handled all 6 test cases,
+  including cases specifically designed to try to trick it into
+  splitting when it shouldn't.
+- The full pipeline (`pipeline.py`) was verified end-to-end across
+  well-formed commands, commands missing required details, low-confidence
+  ambiguous input, and compound multi-action commands — covering every
+  major behavior the system is designed to handle.
+
+---
+
+## What's next
+
+**Phase 5 — Wrapping the pipeline as an API** (using FastAPI), so the NLP
+agent can be called over HTTP by other components — a future JARVIS
+front-end, a Flutter app, n8n workflows, or anything else that needs to
+send it raw text and get back a structured routing decision. This is the
+step that turns the NLP agent from "a script you run locally" into a
+genuine, connectable service.

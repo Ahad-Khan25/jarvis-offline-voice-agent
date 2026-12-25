@@ -1,0 +1,8 @@
+openwakeword==0.6.0
+pyaudio==0.2.14
+faster-whisper==1.0.3
+piper-tts==1.7.0
+requests==2.32.3
+numpy==1.26.4
+sounddevice==0.4.7
+webrtcvad==2.0.10
